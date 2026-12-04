@@ -134,7 +134,7 @@ jobs:
       - uses: actions/checkout@v4
 
       # Catches Dockerfile/compose port or healthcheck drift, and a real
-      # secret slipping into deploy/stellargate.env.example, before it merges
+      # secret slipping into deploy/orbitgate.env.example, before it merges
       # rather than at deploy time (issues #444, #447).
       - name: Check deploy assets against Dockerfile
         run: bash scripts/check-deploy-consistency.sh
@@ -155,7 +155,7 @@ jobs:
         with:
           context: .
           load: true
-          tags: stellargate:ci
+          tags: orbitgate:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -171,7 +171,7 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges:true \
             -e STELLAR_GATEWAY_PUBLIC=UNCONFIGURED \
             -e WEBHOOK_SECRET=$(openssl rand -hex 32) \
-            stellargate:ci
+            orbitgate:ci
           for i in $(seq 1 30); do
             s=$(docker inspect -f '{{.State.Health.Status}}' sg)
             [ "$s" = healthy ] && exit 0

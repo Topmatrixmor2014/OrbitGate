@@ -37,7 +37,7 @@ body:
     attributes:
       label: Version
       description: Output of `GET /` or the commit SHA you built from.
-      placeholder: StellarGate API v0.1.0
+      placeholder: OrbitGate API v0.1.0
     validations:
       required: true
 
@@ -53,7 +53,7 @@ body:
     id: logs
     attributes:
       label: Relevant logs
-      description: Run with `RUST_LOG=stellargate=debug` if you can. Redact secrets.
+      description: Run with `RUST_LOG=orbitgate=debug` if you can. Redact secrets.
       render: shell
 
   - type: checkboxes

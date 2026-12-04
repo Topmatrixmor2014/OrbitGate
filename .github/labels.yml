@@ -1,4 +1,4 @@
-# Apply with: gh label create --repo StellarGateLabs/StellarGate -f .github/labels.yml
+# Apply with: gh label create --repo Topmatrixmor2014/OrbitGate -f .github/labels.yml
 # (or create manually from Settings → Labels)
 
 - name: test-removal-approved
