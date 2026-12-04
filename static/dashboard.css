@@ -1,4 +1,4 @@
-/* StellarGate dashboard styles.
+/* OrbitGate dashboard styles.
    Self-contained: no external fonts or assets, so the page works offline and
    under a restrictive Content-Security-Policy. */
 
@@ -42,10 +42,10 @@
   --surface: #ffffff;
   --border: #e3e6ea;
   --control-border: #7d828c;
-  --focus: #0b1220;
+  --focus: #083d46;
   --text: #1a1d21;
   --muted: #6b7280;
-  --accent: #3b5bdb;
+  --accent: #0c6b78;
   --accent-text: #ffffff;
   --ok: #146c34;
   --ok-bg: #e7f6ec;
@@ -62,15 +62,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #14161a;
-    --surface: #1c1f24;
-    --border: #2c313a;
+    --bg: #11151a;
+    --surface: #181d24;
+    --border: #28303b;
     --control-border: #6b7280;
-    --focus: #a8c5ff;
+    --focus: #67e8f9;
     --text: #e8eaed;
     --muted: #9aa3af;
-    --accent: #7c93f5;
-    --accent-text: #14161a;
+    --accent: #2dd4bf;
+    --accent-text: #0b141a;
     --ok: #6ee7a0;
     --ok-bg: #16301f;
     --warn: #f5c451;
@@ -79,8 +79,8 @@
     --err-bg: #3a1a17;
     --idle: #9aa3af;
     --idle-bg: #262a31;
-    --skeleton-base: #2c313a;
-    --skeleton-shine: #363c47;
+    --skeleton-base: #28303b;
+    --skeleton-shine: #323c4a;
   }
 }
 
@@ -91,10 +91,10 @@ html[data-theme="light"] {
   --surface: #ffffff;
   --border: #e3e6ea;
   --control-border: #7d828c;
-  --focus: #0b1220;
+  --focus: #083d46;
   --text: #1a1d21;
   --muted: #6b7280;
-  --accent: #3b5bdb;
+  --accent: #0c6b78;
   --accent-text: #ffffff;
   --ok: #146c34;
   --ok-bg: #e7f6ec;
@@ -111,15 +111,15 @@ html[data-theme="light"] {
 /* An explicit dark choice on a light OS. */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #14161a;
-  --surface: #1c1f24;
-  --border: #2c313a;
+  --bg: #11151a;
+  --surface: #181d24;
+  --border: #28303b;
   --control-border: #6b7280;
-  --focus: #a8c5ff;
+  --focus: #67e8f9;
   --text: #e8eaed;
   --muted: #9aa3af;
-  --accent: #7c93f5;
-  --accent-text: #14161a;
+  --accent: #2dd4bf;
+  --accent-text: #0b141a;
   --ok: #6ee7a0;
   --ok-bg: #16301f;
   --warn: #f5c451;
@@ -128,8 +128,8 @@ html[data-theme="dark"] {
   --err-bg: #3a1a17;
   --idle: #9aa3af;
   --idle-bg: #262a31;
-  --skeleton-base: #2c313a;
-  --skeleton-shine: #363c47;
+  --skeleton-base: #28303b;
+  --skeleton-shine: #323c4a;
 }
 
 /* ── Focus ───────────────────────────────────────────────────────────────────
@@ -540,8 +540,10 @@ button:disabled {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.star {
+.star,
+.brand-mark {
   color: var(--accent);
+  flex: none;
 }
 
 .topbar-right {
