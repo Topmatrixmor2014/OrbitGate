@@ -6,7 +6,7 @@
 
 A non-custodial Stellar payment gateway API maintained by [@Topmatrixmor2014](https://github.com/Topmatrixmor2014) for accepting, verifying, and settling payments in XLM, USDC, and configured Stellar assets.
 
-> Originally forked from [StellarGate](https://github.com/StellarGateLabs/StellarGate). Preserves full upstream commit/contributor history as well as `X-StellarGate-*` webhook headers and `stellargate_*` Prometheus metrics for drop-in compatibility.
+> Originally forked from [StellarGate](https://github.com/StellarGateLabs/StellarGate). Preserves `X-StellarGate-*` webhook headers and `stellargate_*` Prometheus metrics for drop-in compatibility.
 
 ---
 
@@ -161,6 +161,6 @@ node scripts/check-dashboard-contrast.mjs  # WCAG 2.1 AA dashboard palette audit
 
 ## Origin & License
 
-OrbitGate is a personalized fork of [StellarGate](https://github.com/StellarGateLabs/StellarGate) maintained by [@Topmatrixmor2014](https://github.com/Topmatrixmor2014), preserving all original git commits and contributor history.
+OrbitGate is a personalized fork of [StellarGate](https://github.com/StellarGateLabs/StellarGate) maintained by [@Topmatrixmor2014](https://github.com/Topmatrixmor2014).
 
 Released under the [MIT License](LICENSE).
