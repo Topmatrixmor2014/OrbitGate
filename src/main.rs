@@ -1,4 +1,4 @@
-//! StellarGate binary entry point: boots configuration, storage and HTTP
+//! OrbitGate binary entry point: boots configuration, storage and HTTP
 //! clients, spawns the background listeners, serves the API, and drains
 //! everything on shutdown.
 
@@ -7,7 +7,7 @@ use std::future::Future;
 use std::net::SocketAddr;
 use std::sync::Arc;
 use std::time::Duration;
-use stellargate::{
+use orbitgate::{
     AppState, TaskHealth, api,
     config::{Config, ListenerMode},
     db, expiry, horizon,
@@ -23,7 +23,7 @@ use tokio::task::JoinHandle;
 use tracing::{info, warn};
 use tracing_subscriber::EnvFilter;
 
-const USER_AGENT: &str = concat!("StellarGate/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("OrbitGate/", env!("CARGO_PKG_VERSION"));
 
 /// Timeout for general outbound HTTP (Horizon). Webhook delivery uses its own
 /// configurable per-attempt timeout instead.
@@ -166,7 +166,7 @@ async fn main() -> Result<()> {
 
     let addr = SocketAddr::new(state.config.bind_addr, state.config.port);
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    info!("StellarGate API listening on {addr}");
+    info!("OrbitGate API listening on {addr}");
 
     let shutdown_grace = Duration::from_secs(
         std::env::var("SHUTDOWN_GRACE_SECS")

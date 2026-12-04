@@ -1202,7 +1202,7 @@ async fn root(headers: axum::http::HeaderMap) -> impl IntoResponse {
                 header::CONTENT_TYPE,
                 HeaderValue::from_static("text/plain; charset=utf-8"),
             )],
-            concat!("StellarGate API v", env!("CARGO_PKG_VERSION")),
+            concat!("OrbitGate API v", env!("CARGO_PKG_VERSION")),
         )
             .into_response()
     }

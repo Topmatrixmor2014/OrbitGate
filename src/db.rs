@@ -2451,7 +2451,7 @@ mod tests {
     fn file_sizes_reports_the_main_file_and_absent_wal_shm() {
         let contents = b"pretend sqlite header bytes";
         let path =
-            std::env::temp_dir().join(format!("stellargate-metrics-test-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("orbitgate-metrics-test-{}", uuid::Uuid::new_v4()));
         std::fs::write(&path, contents).expect("writing the fake database file should succeed");
 
         let url = format!("sqlite:{}", path.display());

@@ -93,7 +93,7 @@ pub fn pinned_client(target: &SafeTarget, timeout: Duration) -> reqwest::Result<
         // Redirects must be rejected rather than followed: the destination
         // of a redirect has not passed the SSRF validation and pinning above.
         .redirect(reqwest::redirect::Policy::none())
-        .user_agent(concat!("StellarGate/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("OrbitGate/", env!("CARGO_PKG_VERSION")))
         .resolve(&target.host, target.addr)
         .build()
 }

@@ -249,7 +249,7 @@ pub struct Config {
 impl Config {
     pub fn from_env() -> Result<Self> {
         let database_url =
-            std::env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite:stellargate.db".to_string());
+            std::env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite:orbitgate.db".to_string());
         let network = std::env::var("STELLAR_NETWORK").unwrap_or_else(|_| "testnet".to_string());
         let horizon_url = std::env::var("STELLAR_HORIZON_URL")
             .unwrap_or_else(|_| default_horizon_url(&network).to_string());

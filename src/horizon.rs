@@ -1729,7 +1729,7 @@ pub async fn run_stream_listener(
     the SSE connection is long-lived and must not be cut off mid-stream. */
     let client = match reqwest::Client::builder()
         .connect_timeout(Duration::from_secs(30))
-        .user_agent(concat!("StellarGate/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("OrbitGate/", env!("CARGO_PKG_VERSION")))
         .build()
     {
         Ok(c) => c,

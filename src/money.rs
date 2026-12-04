@@ -17,7 +17,7 @@ pub const MAX_DECIMALS: usize = 7;
 /// carries more than [`MAX_DECIMALS`] decimal places, or overflows `i64`.
 ///
 /// ```
-/// use stellargate::money::parse_stroops;
+/// use orbitgate::money::parse_stroops;
 /// assert_eq!(parse_stroops("1"), Some(10_000_000));
 /// assert_eq!(parse_stroops("0.0000001"), Some(1));
 /// assert_eq!(parse_stroops("10.50"), Some(105_000_000));
