@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..");
-const binary = join(repoRoot, "target", "debug", "stellargate");
+const binary = join(repoRoot, "target", "debug", "orbitgate");
 
 if (process.env.MOCK_API === "1") {
   const { startMockApi } = await import("./mock-api.mjs");

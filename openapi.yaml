@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: StellarGate
+  title: OrbitGate
   description: |-
     Payment gateway API built on Stellar for accepting and managing payments in
     XLM and USDC.
@@ -27,7 +27,7 @@ info:
   version: 0.1.0
   license:
     name: MIT
-    url: https://github.com/StellarGateLabs/StellarGate/blob/main/LICENSE
+    url: https://github.com/Topmatrixmor2014/OrbitGate/blob/main/LICENSE
 
 servers:
   - url: http://localhost:3000
@@ -54,7 +54,7 @@ paths:
             text/plain:
               schema:
                 type: string
-                example: StellarGate API v0.1.0
+                example: OrbitGate API v0.1.0
         "307":
           description: >-
             Browser request (`Accept` contains `text/html`) — temporary

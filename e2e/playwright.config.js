@@ -1,6 +1,6 @@
 /* Playwright configuration for the dashboard end-to-end suite (#724, #726).
  *
- * The suite runs against a real `stellargate` binary with a real SQLite file,
+ * The suite runs against a real `orbitgate` binary with a real SQLite file,
  * not a mock: the point of these tests is to catch the class of failure that
  * only appears once the server, the router and the browser are all involved —
  * a module that 404s, a CSP that blocks a module import, a filter that the API
@@ -29,7 +29,7 @@ export const SEED_FILE = join(here, ".seed.json");
 export const DB_FILE = join(here, "playwright.db");
 
 /** The gateway binary, built by CI before the suite runs. */
-export const SERVER_BIN = join(repoRoot, "target", "debug", "stellargate");
+export const SERVER_BIN = join(repoRoot, "target", "debug", "orbitgate");
 
 /**
  * A long, non-placeholder secret. `config.rs` refuses known placeholder values
