@@ -6,7 +6,7 @@
 
 A non-custodial Stellar payment gateway API maintained by [@Topmatrixmor2014](https://github.com/Topmatrixmor2014) for accepting, verifying, and settling payments in XLM, USDC, and configured Stellar assets.
 
-> Originally forked from [StellarGate](https://github.com/StellarGateLabs/StellarGate). Preserves `X-StellarGate-*` webhook headers and `stellargate_*` Prometheus metrics for drop-in compatibility.
+> Originally forked from [StellarGate](https://github.com/StellarGateLabs/StellarGate).
 
 ---
 
