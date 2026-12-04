@@ -107,6 +107,8 @@ const MODULES: &[(&str, &str)] = &[
     ),
     ("/dashboard/state.js", include_str!("../static/state.js")),
     ("/dashboard/keys.js", include_str!("../static/keys.js")),
+    ("/dashboard/prefs.js", include_str!("../static/prefs.js")),
+    ("/dashboard/sort.js", include_str!("../static/sort.js")),
 ];
 
 /// Every `/dashboard/…` path the router actually serves.
@@ -119,6 +121,8 @@ const JS_ROUTES: &[&str] = &[
     "/dashboard/session.js",
     "/dashboard/state.js",
     "/dashboard/keys.js",
+    "/dashboard/prefs.js",
+    "/dashboard/sort.js",
     "/dashboard/vendor/qrcode.js",
 ];
 
