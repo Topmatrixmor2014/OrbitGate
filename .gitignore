@@ -10,12 +10,12 @@
 *.db-journal
 *.db-wal
 *.db-shm
-stellargate.db*
+orbitgate.db*
 
 # ── Environment / secrets ─────────────────────────────────────────────────────
 .env
 # Live deployment secrets — never commit.
-deploy/stellargate.env
+deploy/orbitgate.env
 
 # ── Build and distribution output ────────────────────────────────────────────
 /dist/

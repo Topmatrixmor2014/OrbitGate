@@ -1,12 +1,12 @@
 [package]
-name = "stellargate"
+name = "orbitgate"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.94"
 
 description = "Non-custodial payment gateway API for accepting and settling payments on the Stellar network"
-repository = "https://github.com/StellarGateLabs/StellarGate"
-homepage = "https://github.com/StellarGateLabs/StellarGate"
+repository = "https://github.com/Topmatrixmor2014/OrbitGate"
+homepage = "https://github.com/Topmatrixmor2014/OrbitGate"
 readme = "README.md"
 license = "MIT"
 keywords = ["stellar", "payments", "payment-gateway", "webhooks", "xlm"]
@@ -17,7 +17,7 @@ categories = ["web-programming::http-server", "finance"]
 publish = false
 
 [[bin]]
-name = "stellargate"
+name = "orbitgate"
 path = "src/main.rs"
 
 [dependencies]
