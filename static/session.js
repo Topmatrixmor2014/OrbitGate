@@ -8,8 +8,8 @@
  * DOM-free so it runs under `node --test` (issue #723).
  */
 
-export const KEY_NAME = "stellargate.apiKey";
-export const KEY_SAVED_AT = "stellargate.apiKeySavedAt";
+export const KEY_NAME = "orbitgate.apiKey";
+export const KEY_SAVED_AT = "orbitgate.apiKeySavedAt";
 export const SESSION_TTL_MS = 30 * 60 * 1000;
 
 const KEY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
