@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>StellarGate Dashboard</title>
+    <title>OrbitGate Dashboard</title>
     <link rel="stylesheet" href="/dashboard/app.css" />
     <!-- Status pills carry a shape glyph as well as colour (#821). The glyph
          is an inline <svg> referencing the sprite at the end of <body>; it is
@@ -97,7 +97,7 @@
            in a request body that this route answers with 405. -->
       <form id="gate-form" class="card gate-card" method="post" autocomplete="off">
         <div class="gate-head">
-          <h1>StellarGate</h1>
+          <h1>OrbitGate</h1>
           <!-- The theme control appears here and in the top bar because both
                panels are individually visible states of the same page:
                whichever one is on screen should offer the override.
@@ -142,7 +142,7 @@
 
     <!-- Settings dialog. Display preferences (page size, auto-refresh, theme,
          timezone, visible columns) are persisted in localStorage under the
-         `stellargate.dashboard.` namespace, separate from the API key. See
+         `orbitgate.dashboard.` namespace, separate from the API key. See
          #771 and #772. -->
     <dialog id="settings" aria-modal="true" aria-labelledby="settings-title">
       <form id="settings-form" method="dialog" class="settings-form">
@@ -227,8 +227,8 @@
       </p>
       <header class="topbar">
         <div class="brand">
-          <span class="star">&#9733;</span>
-          <strong>StellarGate</strong>
+          <svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.75" fill="currentColor" stroke="none"/></svg>
+          <strong>OrbitGate</strong>
           <span class="muted small" id="version"></span>
           <span id="network-badge" class="pill pill-warn" hidden>TESTNET</span>
         </div>
@@ -535,7 +535,7 @@
             <h3>Underpaid</h3>
             <dl id="shortfall-fields" class="fields"></dl>
             <p class="muted small">Payments sent as several operations are summed; see
-              <a href="https://github.com/StellarGateLabs/StellarGate/blob/main/WEBHOOK_REFERENCE.md" target="_blank" rel="noopener noreferrer">the multi-op credit behaviour</a>.</p>
+              <a href="https://github.com/Topmatrixmor2014/OrbitGate/blob/main/WEBHOOK_REFERENCE.md" target="_blank" rel="noopener noreferrer">the multi-op credit behaviour</a>.</p>
           </section>
           <dl id="detail-fields" class="fields"></dl>
           <h3>Timeline</h3>
