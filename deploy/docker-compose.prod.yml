@@ -1,6 +1,6 @@
 # Production stack for a single always-on host (Oracle Cloud Always Free VM).
 #
-#   docker compose --env-file deploy/stellargate.env \
+#   docker compose --env-file deploy/orbitgate.env \
 #     -f deploy/docker-compose.prod.yml up -d --pull always
 #
 # Caddy terminates TLS and proxies to the gateway, which is NOT published on a
@@ -12,11 +12,11 @@
 # "Upgrades and rollback" in DEPLOYMENT.md. For local development, the plain
 # `docker-compose.yml` at the repo root still builds from source.
 
-name: stellargate
+name: orbitgate
 
 services:
   app:
-    image: ghcr.io/stellargatelabs/stellargate:${STELLARGATE_VERSION:?Set STELLARGATE_VERSION in deploy/stellargate.env to a released tag, e.g. v1.2.3 — see https://github.com/StellarGateLabs/StellarGate/releases}
+    image: ghcr.io/topmatrixmor2014/orbitgate:${ORBITGATE_VERSION:?Set ORBITGATE_VERSION in deploy/orbitgate.env to a released tag, e.g. v1.2.3 — see https://github.com/Topmatrixmor2014/OrbitGate/releases}
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -44,20 +44,20 @@ services:
     expose:
       - "3000"
     env_file:
-      - path: ./stellargate.env
+      - path: ./orbitgate.env
         required: true
     environment:
-      DATABASE_URL: sqlite:///data/stellargate.db
+      DATABASE_URL: sqlite:///data/orbitgate.db
       PORT: "3000"
     volumes:
-      - stellargate_data:/data
+      - orbitgate_data:/data
     healthcheck:
       # /ready, not /health: this reports unhealthy when the database or
       # Horizon is unreachable, which is what actually matters. It's also
       # exempt from the per-IP rate limiter (see DEPLOYMENT.md), so a traffic
       # spike can never turn this into a 429 and get the container restarted.
       # The binary checks its own health, so no HTTP client is needed in the image.
-      test: ["CMD", "/usr/local/bin/stellargate", "healthcheck", "ready"]
+      test: ["CMD", "/usr/local/bin/orbitgate", "healthcheck", "ready"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -95,8 +95,8 @@ services:
       - "443:443"
       - "443:443/udp" # HTTP/3
     environment:
-      DOMAIN: ${DOMAIN:?Set DOMAIN in deploy/stellargate.env}
-      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in deploy/stellargate.env}
+      DOMAIN: ${DOMAIN:?Set DOMAIN in deploy/orbitgate.env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in deploy/orbitgate.env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data # ACME account + issued certificates — must persist
@@ -108,6 +108,6 @@ services:
         max-file: "3"
 
 volumes:
-  stellargate_data:
+  orbitgate_data:
   caddy_data:
   caddy_config:

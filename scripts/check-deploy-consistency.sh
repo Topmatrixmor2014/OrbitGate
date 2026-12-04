@@ -7,7 +7,7 @@
 #     the app on.
 #   - The healthcheck binary path baked into the runtime image matches what
 #     every compose file's healthcheck actually invokes.
-#   - deploy/stellargate.env.example never carries a real-looking secret in
+#   - deploy/orbitgate.env.example never carries a real-looking secret in
 #     place of a placeholder.
 #   - Every path named in the README architecture tree actually exists, and no
 #     document claims a `migrations/` directory exists (issue #868).

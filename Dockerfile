@@ -31,7 +31,7 @@ ARG VERSION=dev
 ARG VCS_REF=unknown
 
 LABEL org.opencontainers.image.description="Non-custodial payment gateway API for accepting and settling payments on the Stellar network" \
-    org.opencontainers.image.source="https://github.com/StellarGateLabs/StellarGate" \
+    org.opencontainers.image.source="https://github.com/Topmatrixmor2014/OrbitGate" \
     org.opencontainers.image.licenses="MIT" \
     org.opencontainers.image.version="${VERSION}" \
     org.opencontainers.image.revision="${VCS_REF}"
@@ -40,22 +40,22 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-RUN useradd -r -u 1001 -U stellargate \
+RUN useradd -r -u 1001 -U orbitgate \
     && mkdir /data \
-    && chown stellargate:stellargate /data
+    && chown orbitgate:orbitgate /data
 
-COPY --from=builder /app/target/release/stellargate /usr/local/bin/stellargate
+COPY --from=builder /app/target/release/orbitgate /usr/local/bin/orbitgate
 
-USER stellargate
+USER orbitgate
 
-ENV DATABASE_URL=sqlite:///data/stellargate.db
+ENV DATABASE_URL=sqlite:///data/orbitgate.db
 
 EXPOSE 3000
 
-# The binary checks its own health (`stellargate healthcheck [path]`), so the
+# The binary checks its own health (`orbitgate healthcheck [path]`), so the
 # runtime image needs no HTTP client of its own. Compose files can override
 # `test:` to point at a different path (e.g. `/ready`) or timing.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD ["/usr/local/bin/stellargate", "healthcheck", "health"]
+    CMD ["/usr/local/bin/orbitgate", "healthcheck", "health"]
 
-CMD ["/usr/local/bin/stellargate"]
+CMD ["/usr/local/bin/orbitgate"]
