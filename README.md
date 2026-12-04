@@ -1,13 +1,15 @@
 
-# StellarGate
+# OrbitGate
 
-[![CI](https://github.com/StellarGateLabs/StellarGate/actions/workflows/ci.yml/badge.svg)](https://github.com/StellarGateLabs/StellarGate/actions/workflows/ci.yml)
+[![CI](https://github.com/Topmatrixmor2014/OrbitGate/actions/workflows/ci.yml/badge.svg)](https://github.com/Topmatrixmor2014/OrbitGate/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.94%2B-orange.svg)](https://www.rust-lang.org)
 
-A payment gateway API built on [Stellar](https://stellar.org) for accepting, verifying, and settling payments in XLM, USDC, and any other Stellar asset you configure.
+A personalized Stellar payment gateway API maintained by [@Topmatrixmor2014](https://github.com/Topmatrixmor2014) (originally forked from [StellarGate](https://github.com/StellarGateLabs/StellarGate)) for accepting, verifying, and settling payments in XLM, USDC, and any other Stellar asset you configure.
 
 > Think Stripe — but settlement happens on the Stellar network instead of through banks.
+>
+> *Wire compatibility note: OrbitGate preserves the `X-StellarGate-*` webhook signature headers and `stellargate_*` Prometheus metric names for drop-in integration compatibility.*
 
 ---
 
@@ -39,7 +41,7 @@ A payment gateway API built on [Stellar](https://stellar.org) for accepting, ver
 
 ## Overview
 
-StellarGate turns Stellar payments into a conventional REST API. A merchant creates a **payment intent** and receives a destination address plus a unique memo. The payer sends funds from any Stellar wallet. StellarGate watches the chain, matches the incoming transaction to the intent, settles it, and delivers a signed webhook to the merchant's application.
+OrbitGate turns Stellar payments into a conventional REST API. A merchant creates a **payment intent** and receives a destination address plus a unique memo. The payer sends funds from any Stellar wallet. OrbitGate watches the chain, matches the incoming transaction to the intent, settles it, and delivers a signed webhook to the merchant's application.
 
 The gateway is **non-custodial in the strictest sense**: it never holds a secret key, never signs, and never submits a Stellar transaction. It only *observes* the configured gateway account for incoming payments. Refunds and payouts remain the merchant's responsibility.
 
@@ -47,7 +49,7 @@ The gateway is **non-custodial in the strictest sense**: it never holds a secret
 
 ```
 ┌─────────────┐   1. POST /payments      ┌──────────────┐
-│ Merchant    │ ───────────────────────► │ StellarGate  │
+│ Merchant    │ ───────────────────────► │ OrbitGate    │
 │ Application │ ◄─────────────────────── │              │
 └─────────────┘   address + memo + id    └──────┬───────┘
        │                                        │
@@ -144,8 +146,8 @@ tests/             Integration tests (API, concurrency, rate limits, webhooks, t
 ### Install and Run
 
 ```bash
-git clone https://github.com/StellarGateLabs/StellarGate.git
-cd StellarGate
+git clone https://github.com/Topmatrixmor2014/OrbitGate.git
+cd OrbitGate
 
 cp .env.example .env
 # Edit .env — at minimum set STELLAR_GATEWAY_PUBLIC, WEBHOOK_SECRET,
@@ -226,7 +228,7 @@ restarting from the top of the document.
 
 The page follows the OS light/dark preference, and a toggle on the sign-in card
 and in the top bar overrides it. The choice is remembered in `localStorage`
-under `stellargate.theme` and applied before the first paint, so it never
+under `orbitgate.theme` and applied before the first paint, so it never
 flashes; with nothing stored, the page keeps following the OS.
 
 **Accessibility.** The detail panel is a real modal `<dialog>` with a focus
@@ -276,7 +278,7 @@ All configuration is via environment variables, read once at startup. **Invalid 
 |---|---|---|
 | `PORT` | HTTP listen port | `3000` |
 | `BIND_ADDR` | IP address the HTTP listener binds to. `127.0.0.1` keeps the API local-only (for example behind a reverse proxy on the same host); `::` listens on IPv6. An invalid value aborts boot. | `0.0.0.0` |
-| `DATABASE_URL` | sqlx connection string (not a file path) | `sqlite:stellargate.db` |
+| `DATABASE_URL` | sqlx connection string (not a file path) | `sqlite:orbitgate.db` |
 | `STELLAR_NETWORK` | `testnet` or `public` | `testnet` |
 | `STELLAR_HORIZON_URL` | Horizon endpoint. Defaults to match `STELLAR_NETWORK`: `https://horizon.stellar.org` on `public`, `https://horizon-testnet.stellar.org` otherwise. On `public`, a testnet Horizon URL aborts boot; on `testnet`, the mainnet Horizon logs a warning (issue #969). | per `STELLAR_NETWORK` (see description) |
 | `STELLAR_GATEWAY_PUBLIC` | Gateway wallet public key (`G…`), validated as a strkey at startup. The listener stays idle until this is set. | — |
@@ -288,7 +290,7 @@ All configuration is via environment variables, read once at startup. **Invalid 
 ### Trustlines
 
 **Every non-native asset in `ACCEPTED_ASSETS` needs a trustline on the gateway
-account.** This is a Stellar rule, not a StellarGate one: an account cannot hold
+account.** This is a Stellar rule, not an OrbitGate one: an account cannot hold
 an asset it does not trust, so a payment in an untrusted asset **fails on-chain**
 before the gateway ever sees it. Nothing in the API can rescue it — the intent
 sits `pending` until it expires while the payer's transaction is rejected.
@@ -296,7 +298,7 @@ sits `pending` until it expires while the payer's transaction is rejected.
 XLM is native and never needs one. `ACCEPTED_ASSETS` defaults to including USDC,
 so a fresh account will be missing that trustline.
 
-StellarGate checks at startup and names anything missing:
+OrbitGate checks at startup and names anything missing:
 
 ```
 WARN gateway account has no trustline for an accepted asset;
@@ -375,7 +377,7 @@ curl -s "https://horizon-testnet.stellar.org/accounts/$STELLAR_GATEWAY_PUBLIC" \
 ```
 
 Adding one is a `changeTrust` operation signed by the gateway account's **secret
-key** — done once, from a wallet or script you control, never by StellarGate,
+key** — done once, from a wallet or script you control, never by OrbitGate,
 which holds no secret key and cannot do it for you. Any Stellar wallet
 (Lobstr, Freighter) can add a trustline, or use the SDK:
 
@@ -1382,7 +1384,7 @@ Every on-chain payment matched by memo, destination, and asset resolves as follo
 
 ## Webhooks
 
-When a payment reaches a terminal state, StellarGate POSTs a signed JSON event to the intent's `webhook_url`.
+When a payment reaches a terminal state, OrbitGate POSTs a signed JSON event to the intent's `webhook_url`.
 
 ### Events
 
@@ -1597,15 +1599,15 @@ Set `LOG_FORMAT=json` for one JSON object per log line (default `text`). Invalid
 
 ```bash
 # Filter JSON logs by request ID quoted by a client:
-jq 'select(.request_id == "7f3a...")' /var/log/stellargate.log
+jq 'select(.request_id == "7f3a...")' /var/log/orbitgate.log
 
 # Grep structured text logs by request ID:
-grep 'request_id=7f3a...' /var/log/stellargate.log
+grep 'request_id=7f3a...' /var/log/orbitgate.log
 ```
 
 Settlement logs include `settlement_latency_secs`, and both listeners log `cursor_age_secs` so poller lag is visible before a merchant notices.
 
-Control verbosity with `RUST_LOG`, e.g. `RUST_LOG=stellargate=debug,tower_http=debug`.
+Control verbosity with `RUST_LOG`, e.g. `RUST_LOG=orbitgate=debug,tower_http=debug`.
 
 ### Audit events
 
@@ -1651,14 +1653,14 @@ unchanged on any VPS, home server, or Raspberry Pi.
 
 ```bash
 # On the VM — installs Docker, opens the host firewall, adds a systemd unit
-curl -fsSL https://raw.githubusercontent.com/StellarGateLabs/StellarGate/main/deploy/setup-oracle.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Topmatrixmor2014/OrbitGate/main/deploy/setup-oracle.sh | bash
 
-cd ~/StellarGate
-cp deploy/stellargate.env.example deploy/stellargate.env
-chmod 600 deploy/stellargate.env
-nano deploy/stellargate.env          # domain, Stellar account, secrets
+cd ~/OrbitGate
+cp deploy/orbitgate.env.example deploy/orbitgate.env
+chmod 600 deploy/orbitgate.env
+nano deploy/orbitgate.env          # domain, Stellar account, secrets
 
-sudo systemctl start stellargate
+sudo systemctl start orbitgate
 curl https://your-domain.com/health
 ```
 
@@ -1734,7 +1736,7 @@ Integration tests run against an in-memory SQLite database and a [wiremock](http
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, coding standards, and the PR process; participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md). Scoped, ready-to-pick-up issues are tracked in the [issue list](https://github.com/StellarGateLabs/StellarGate/issues).
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, coding standards, and the PR process; participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md). Scoped, ready-to-pick-up issues are tracked in the [issue list](https://github.com/Topmatrixmor2014/OrbitGate/issues).
 
 1. Fork the repository
 2. Branch: `git checkout -b feat/your-feature`
@@ -1756,6 +1758,10 @@ filters, navigation, payment metadata and webhook deliveries are omitted.
 The action is enabled only after that payment has loaded.
 
 Static-only browser regression: `cd e2e && npx playwright test --config playwright.invoice.config.js`.
+
+## Origin & Contributors
+
+OrbitGate is a personalized fork of [StellarGate](https://github.com/StellarGateLabs/StellarGate) maintained by [@Topmatrixmor2014](https://github.com/Topmatrixmor2014). All original git commits and contributor history from StellarGate are preserved in this repository.
 
 ## License
 

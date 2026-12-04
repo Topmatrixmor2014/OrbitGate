@@ -1,10 +1,10 @@
 # Webhook Reference Guide
 
-This is the **canonical webhook documentation** for StellarGate. For webhook delivery management endpoints (list/redeliver), see [Webhook Delivery Management](#webhook-delivery-management). For integration examples, see [Integration Examples](#integration-examples).
+This is the **canonical webhook documentation** for OrbitGate. For webhook delivery management endpoints (list/redeliver), see [Webhook Delivery Management](#webhook-delivery-management). For integration examples, see [Integration Examples](#integration-examples).
 
 ## Overview
 
-When a payment reaches a terminal state, StellarGate POSTs a signed JSON event to your webhook endpoint. Every request carries cryptographic headers that let you verify both authenticity and freshness — preventing replay attacks and tampering.
+When a payment reaches a terminal state, OrbitGate POSTs a signed JSON event to your webhook endpoint. Every request carries cryptographic headers that let you verify both authenticity and freshness — preventing replay attacks and tampering.
 
 ```
 Payment created (pending)
@@ -55,7 +55,7 @@ body, so they are covered by the HMAC signature.
 
 ## Event Types
 
-StellarGate fires exactly one event when a payment settles, determined by comparing received amount to requested amount:
+OrbitGate fires exactly one event when a payment settles, determined by comparing received amount to requested amount:
 
 ### `payment.completed`
 
