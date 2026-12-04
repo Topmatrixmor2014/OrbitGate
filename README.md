@@ -26,6 +26,8 @@ Merchant App  ──(POST /v1/payments)──▶  OrbitGate  ──(watch SSE + 
 - **Hardened webhooks:** Timestamped HMAC-SHA256 signatures, SSRF target protection, exponential retry backoff, and a crash-recovery redrive worker.
 - **Embedded dashboard:** Self-contained operator & admin UI served directly from the binary at `/dashboard` and `/dashboard/admin`.
 
+![OrbitGate Operator Dashboard](docs/orbitgate-dashboard.jpg)
+
 ---
 
 ## Architecture
