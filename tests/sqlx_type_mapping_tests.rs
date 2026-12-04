@@ -17,7 +17,7 @@
 use sqlx::Row;
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
 use std::str::FromStr;
-use stellargate::db;
+use orbitgate::db;
 
 async fn pool() -> db::Db {
     let pool = SqlitePoolOptions::new()

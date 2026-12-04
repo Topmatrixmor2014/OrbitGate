@@ -12,7 +12,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
-use stellargate::{
+use orbitgate::{
     AppState,
     config::{AcceptedAsset, Config, ListenerMode},
     db, horizon,
@@ -89,13 +89,13 @@ async fn make_state(horizon_url: String) -> Arc<AppState> {
         },
         http: reqwest::Client::new(),
         webhook_http: reqwest::Client::new(),
-        webhook_metrics: stellargate::metrics::WebhookMetrics::new(),
-        auth_metrics: stellargate::metrics::AuthMetrics::new(),
-        horizon_metrics: stellargate::metrics::HorizonMetrics::new(),
-        trustline_metrics: stellargate::metrics::TrustlineMetrics::new(),
-        http_metrics: stellargate::metrics::HttpMetrics::new(),
-        payment_metrics: stellargate::metrics::PaymentMetrics::new(),
-        task_health: stellargate::TaskHealth::new(),
+        webhook_metrics: orbitgate::metrics::WebhookMetrics::new(),
+        auth_metrics: orbitgate::metrics::AuthMetrics::new(),
+        horizon_metrics: orbitgate::metrics::HorizonMetrics::new(),
+        trustline_metrics: orbitgate::metrics::TrustlineMetrics::new(),
+        http_metrics: orbitgate::metrics::HttpMetrics::new(),
+        payment_metrics: orbitgate::metrics::PaymentMetrics::new(),
+        task_health: orbitgate::TaskHealth::new(),
     })
 }
 

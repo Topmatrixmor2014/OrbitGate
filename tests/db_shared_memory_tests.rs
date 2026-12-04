@@ -16,7 +16,7 @@
 use sqlx::Connection;
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
 use std::str::FromStr;
-use stellargate::db;
+use orbitgate::db;
 
 /// Two connections drawn from a shared-cache pool must see each other's
 /// writes: a row inserted through one connection is immediately visible

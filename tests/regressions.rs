@@ -12,7 +12,7 @@
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use std::sync::Arc;
-use stellargate::{
+use orbitgate::{
     AppState, TaskHealth, api,
     config::{AcceptedAsset, Config, ListenerMode},
     db,

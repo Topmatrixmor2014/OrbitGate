@@ -9,7 +9,7 @@ use std::str::FromStr;
 use std::sync::Arc;
 
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
-use stellargate::{
+use orbitgate::{
     AppState,
     config::{AcceptedAsset, Config, ListenerMode},
     db, horizon,
@@ -86,13 +86,13 @@ async fn make_state(horizon_url: String) -> Arc<AppState> {
         },
         http: reqwest::Client::new(),
         webhook_http: reqwest::Client::new(),
-        webhook_metrics: stellargate::metrics::WebhookMetrics::new(),
-        auth_metrics: stellargate::metrics::AuthMetrics::new(),
-        horizon_metrics: stellargate::metrics::HorizonMetrics::new(),
-        trustline_metrics: stellargate::metrics::TrustlineMetrics::new(),
-        http_metrics: stellargate::metrics::HttpMetrics::new(),
-        payment_metrics: stellargate::metrics::PaymentMetrics::new(),
-        task_health: stellargate::TaskHealth::new(),
+        webhook_metrics: orbitgate::metrics::WebhookMetrics::new(),
+        auth_metrics: orbitgate::metrics::AuthMetrics::new(),
+        horizon_metrics: orbitgate::metrics::HorizonMetrics::new(),
+        trustline_metrics: orbitgate::metrics::TrustlineMetrics::new(),
+        http_metrics: orbitgate::metrics::HttpMetrics::new(),
+        payment_metrics: orbitgate::metrics::PaymentMetrics::new(),
+        task_health: orbitgate::TaskHealth::new(),
     })
 }
 
@@ -256,7 +256,7 @@ async fn run_trustline_checker_disabled_without_a_gateway() {
     let exit = horizon::run_trustline_checker(state_arc, rx).await;
     assert!(matches!(
         exit,
-        stellargate::supervise::TaskExit::DisabledByConfig(_)
+        orbitgate::supervise::TaskExit::DisabledByConfig(_)
     ));
 }
 
@@ -292,7 +292,7 @@ async fn run_trustline_checker_refreshes_state_on_its_interval() {
         .unwrap();
     assert!(matches!(
         exit,
-        stellargate::supervise::TaskExit::ShutdownRequested
+        orbitgate::supervise::TaskExit::ShutdownRequested
     ));
 
     assert_eq!(

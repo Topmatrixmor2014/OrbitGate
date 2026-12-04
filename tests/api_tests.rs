@@ -4,7 +4,7 @@ use serde_json::{Value, json};
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
 use std::str::FromStr;
 use std::sync::Arc;
-use stellargate::{
+use orbitgate::{
     AppState, api,
     config::{Config, ListenerMode},
     db,
@@ -19,7 +19,7 @@ fn make_config() -> Config {
         network: "testnet".into(),
         horizon_url: String::new(),
         gateway_public: "UNCONFIGURED".into(),
-        accepted_assets: stellargate::config::AcceptedAsset::default_list(),
+        accepted_assets: orbitgate::config::AcceptedAsset::default_list(),
         webhook_secret: String::new(),
         webhook_retry_attempts: 1,
         webhook_retry_delay_ms: 0,
@@ -85,13 +85,13 @@ async fn server_with_config(cfg: Config) -> (TestServer, db::Db) {
         config: cfg,
         http,
         webhook_http: reqwest::Client::new(),
-        webhook_metrics: stellargate::metrics::WebhookMetrics::new(),
-        auth_metrics: stellargate::metrics::AuthMetrics::new(),
-        horizon_metrics: stellargate::metrics::HorizonMetrics::new(),
-        trustline_metrics: stellargate::metrics::TrustlineMetrics::new(),
-        http_metrics: stellargate::metrics::HttpMetrics::new(),
-        payment_metrics: stellargate::metrics::PaymentMetrics::new(),
-        task_health: stellargate::TaskHealth::new(),
+        webhook_metrics: orbitgate::metrics::WebhookMetrics::new(),
+        auth_metrics: orbitgate::metrics::AuthMetrics::new(),
+        horizon_metrics: orbitgate::metrics::HorizonMetrics::new(),
+        trustline_metrics: orbitgate::metrics::TrustlineMetrics::new(),
+        http_metrics: orbitgate::metrics::HttpMetrics::new(),
+        payment_metrics: orbitgate::metrics::PaymentMetrics::new(),
+        task_health: orbitgate::TaskHealth::new(),
     }))
     .into_make_service_with_connect_info::<std::net::SocketAddr>();
     let server = TestServer::new(router);
@@ -99,11 +99,11 @@ async fn server_with_config(cfg: Config) -> (TestServer, db::Db) {
 }
 
 /// Like [`server_with_config`], but wires a caller-supplied
-/// [`stellargate::metrics::TrustlineMetrics`] instead of a fresh one, so a
+/// [`orbitgate::metrics::TrustlineMetrics`] instead of a fresh one, so a
 /// test can pre-seed the trustline-check state `POST /payments` reads from.
 async fn server_with_config_and_trustlines(
     cfg: Config,
-    trustlines: stellargate::metrics::TrustlineMetrics,
+    trustlines: orbitgate::metrics::TrustlineMetrics,
 ) -> (TestServer, db::Db) {
     let pool = SqlitePoolOptions::new()
         .connect_with(
@@ -120,13 +120,13 @@ async fn server_with_config_and_trustlines(
         config: cfg,
         http,
         webhook_http: reqwest::Client::new(),
-        webhook_metrics: stellargate::metrics::WebhookMetrics::new(),
-        auth_metrics: stellargate::metrics::AuthMetrics::new(),
-        horizon_metrics: stellargate::metrics::HorizonMetrics::new(),
+        webhook_metrics: orbitgate::metrics::WebhookMetrics::new(),
+        auth_metrics: orbitgate::metrics::AuthMetrics::new(),
+        horizon_metrics: orbitgate::metrics::HorizonMetrics::new(),
         trustline_metrics: trustlines,
-        http_metrics: stellargate::metrics::HttpMetrics::new(),
-        payment_metrics: stellargate::metrics::PaymentMetrics::new(),
-        task_health: stellargate::TaskHealth::new(),
+        http_metrics: orbitgate::metrics::HttpMetrics::new(),
+        payment_metrics: orbitgate::metrics::PaymentMetrics::new(),
+        task_health: orbitgate::TaskHealth::new(),
     }))
     .into_make_service_with_connect_info::<std::net::SocketAddr>();
     let server = TestServer::new(router);
@@ -486,7 +486,7 @@ async fn test_create_invalid_asset() {
 
 #[tokio::test]
 async fn test_create_rejects_asset_with_confirmed_missing_trustline() {
-    let trustlines = stellargate::metrics::TrustlineMetrics::new();
+    let trustlines = orbitgate::metrics::TrustlineMetrics::new();
     trustlines.record_check_full(["USDC"], &["USDC".to_string()], &[], &[]);
     let (server, _pool) = server_with_config_and_trustlines(make_config(), trustlines).await;
     let key = provision_merchant(&server).await;
@@ -500,7 +500,7 @@ async fn test_create_rejects_asset_with_confirmed_missing_trustline() {
 
 #[tokio::test]
 async fn test_create_accepts_asset_with_confirmed_present_trustline() {
-    let trustlines = stellargate::metrics::TrustlineMetrics::new();
+    let trustlines = orbitgate::metrics::TrustlineMetrics::new();
     trustlines.record_check_full(["USDC"], &[], &[], &[]);
     let (server, _pool) = server_with_config_and_trustlines(make_config(), trustlines).await;
     let key = provision_merchant(&server).await;
@@ -516,7 +516,7 @@ async fn test_create_accepts_asset_with_confirmed_present_trustline() {
 /// somehow marked missing.
 #[tokio::test]
 async fn test_create_never_rejects_native_xlm_for_a_missing_trustline() {
-    let trustlines = stellargate::metrics::TrustlineMetrics::new();
+    let trustlines = orbitgate::metrics::TrustlineMetrics::new();
     trustlines.record_check_full(["USDC"], &["USDC".to_string()], &[], &[]);
     let (server, _pool) = server_with_config_and_trustlines(make_config(), trustlines).await;
     let key = provision_merchant(&server).await;
@@ -552,7 +552,7 @@ async fn test_create_never_rejects_native_xlm_for_a_missing_trustline() {
 
 #[tokio::test]
 async fn test_metrics_expose_trustline_state() {
-    let trustlines = stellargate::metrics::TrustlineMetrics::new();
+    let trustlines = orbitgate::metrics::TrustlineMetrics::new();
     trustlines.record_check_full(["USDC", "EURC"], &["USDC".to_string()], &[], &[]);
     trustlines.record_check_failure();
     let (server, _pool) = server_with_config_and_trustlines(make_config(), trustlines).await;
@@ -752,7 +752,7 @@ async fn test_redeliver_rejects_ssrf_target_even_for_a_stored_delivery() {
         .unwrap()
         .to_string();
 
-    stellargate::db::save_webhook_delivery(
+    orbitgate::db::save_webhook_delivery(
         &pool,
         "delivery-ssrf",
         &id,
@@ -843,7 +843,7 @@ async fn test_list_filters_by_underpaid_status() {
     }
 
     // Mirror what horizon::settle does for a short payment.
-    stellargate::db::update_payment_status(&pool, &ids[0], "underpaid", "TX_PARTIAL", "3")
+    orbitgate::db::update_payment_status(&pool, &ids[0], "underpaid", "TX_PARTIAL", "3")
         .await
         .unwrap();
 
@@ -908,7 +908,7 @@ async fn test_filterable_statuses_match_producible_statuses() {
             .unwrap()
             .to_string();
         if status != "pending" {
-            stellargate::db::update_payment_status(&pool, &id, status, "TX", "1")
+            orbitgate::db::update_payment_status(&pool, &id, status, "TX", "1")
                 .await
                 .unwrap();
         }
@@ -1074,7 +1074,7 @@ async fn test_list_webhooks_rejects_other_merchants_payment() {
         .unwrap()
         .to_string();
 
-    stellargate::db::save_webhook_delivery(
+    orbitgate::db::save_webhook_delivery(
         &pool,
         "delivery-owned",
         &id,
@@ -1155,7 +1155,7 @@ async fn test_redeliver_rejects_other_merchants_payment() {
         .unwrap()
         .to_string();
 
-    stellargate::db::save_webhook_delivery(
+    orbitgate::db::save_webhook_delivery(
         &pool,
         "delivery-owned",
         &id,
@@ -1203,7 +1203,7 @@ async fn test_redeliver_echoes_the_original_event_type() {
         .unwrap()
         .to_string();
 
-    stellargate::db::save_webhook_delivery(
+    orbitgate::db::save_webhook_delivery(
         &pool,
         "delivery-underpaid",
         &id,
@@ -1312,7 +1312,7 @@ async fn test_webhook_delivery_isolation() {
         .to_string();
 
     // Manually insert a delivery for payment 1
-    stellargate::db::save_webhook_delivery(
+    orbitgate::db::save_webhook_delivery(
         &pool,
         "delivery-1",
         &id1,
@@ -1591,7 +1591,7 @@ async fn test_root_serves_version_to_api_clients() {
         let res = server.get("/").add_header("Accept", accept).await;
         res.assert_status_ok();
         assert!(
-            res.text().starts_with("StellarGate API v"),
+            res.text().starts_with("OrbitGate API v"),
             "Accept: {accept} should get the version string, got: {}",
             res.text()
         );
@@ -1600,7 +1600,7 @@ async fn test_root_serves_version_to_api_clients() {
     // No Accept header at all (plain curl) must not redirect either.
     let res = server.get("/").await;
     res.assert_status_ok();
-    assert!(res.text().starts_with("StellarGate API v"));
+    assert!(res.text().starts_with("OrbitGate API v"));
 }
 
 /// Regression guard: the sign-in form must be visible in the markup as shipped.

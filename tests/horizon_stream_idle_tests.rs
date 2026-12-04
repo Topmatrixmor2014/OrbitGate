@@ -21,7 +21,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
-use stellargate::{
+use orbitgate::{
     AppState,
     config::{AcceptedAsset, Config, ListenerMode},
     db, horizon,
@@ -90,13 +90,13 @@ async fn make_state(horizon_url: String, stream_idle_timeout_secs: u64) -> Arc<A
         },
         http: reqwest::Client::new(),
         webhook_http: reqwest::Client::new(),
-        webhook_metrics: stellargate::metrics::WebhookMetrics::new(),
-        auth_metrics: stellargate::metrics::AuthMetrics::new(),
-        horizon_metrics: stellargate::metrics::HorizonMetrics::new(),
-        trustline_metrics: stellargate::metrics::TrustlineMetrics::new(),
-        http_metrics: stellargate::metrics::HttpMetrics::new(),
-        payment_metrics: stellargate::metrics::PaymentMetrics::new(),
-        task_health: stellargate::TaskHealth::new(),
+        webhook_metrics: orbitgate::metrics::WebhookMetrics::new(),
+        auth_metrics: orbitgate::metrics::AuthMetrics::new(),
+        horizon_metrics: orbitgate::metrics::HorizonMetrics::new(),
+        trustline_metrics: orbitgate::metrics::TrustlineMetrics::new(),
+        http_metrics: orbitgate::metrics::HttpMetrics::new(),
+        payment_metrics: orbitgate::metrics::PaymentMetrics::new(),
+        task_health: orbitgate::TaskHealth::new(),
     })
 }
 
@@ -195,7 +195,7 @@ async fn stalled_stream_is_detected_and_reconnected() {
         "a detected stall must be counted as a stream reconnect"
     );
 
-    let db_snapshot = stellargate::metrics::DbSnapshot {
+    let db_snapshot = orbitgate::metrics::DbSnapshot {
         pool_size: state.pool.size(),
         pool_idle: state.pool.num_idle() as u32,
         pool_max: state.config.db_pool_max_connections,
@@ -203,7 +203,7 @@ async fn stalled_stream_is_detected_and_reconnected() {
         wal_bytes: None,
         shm_bytes: None,
     };
-    let rendered = stellargate::metrics::render(
+    let rendered = orbitgate::metrics::render(
         &state.webhook_metrics,
         &state.auth_metrics,
         &state.task_health,
